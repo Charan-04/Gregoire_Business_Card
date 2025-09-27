@@ -309,7 +309,7 @@ body, html {
   }
 }
 
-@media screen and (max-width: 350px) {
+@media screen and (max-width: 400px) {
   .top-card .text-content p {
     white-space: normal;
     line-height: 1.3;
