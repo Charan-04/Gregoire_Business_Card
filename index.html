@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charan Dandi - Software Engineer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="background">
+    <div class="card top-card">
+      <img src="images/top_card.png" alt="Top Card Background" />
+      <div class="text-content">
+        <h1>Grégoire Winance</h1>
+        <p>Intrapreneur at Amadeus and Counsel</p>
+      </div>
+    </div>
+
+    <div class="card bottom-card">
+      <img src="images/below_card.png" alt="Bottom Card Background" />
+      <div class="bottom-content">
+        <p class="heading">Impact Driven Activities at the Destination</p>
+        <div class="content-row">
+          <div class="logo-container">
+            <!-- Empty or removed per your request -->
+          </div>
+          <div class="contact-container">
+            <div class="contact-info">
+              <a href="tel:+34681384186" class="contact-item">
+                <i class="fas fa-phone"></i> +34 681 38 41 86
+              </a>
+              <a href="mailto:gregoire.winance@amadeus.com" class="contact-item">
+                <i class="fas fa-envelope"></i> Gregoire.WINANCE@amadeus.com
+              </a>
+              <a href="https://www.linkedin.com/in/gwinance/" target="_blank" class="contact-item">
+                <i class="fab fa-linkedin"></i> linkedin.com/in/gwinance
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="saveCard" class="save-btn">
+      <i class="fas fa-download"></i> Save Card
+    </button>
+
+  </div>
+
+  <script>
+    document.getElementById('saveCard').addEventListener('click', function() {
+      const button = this;
+      const originalText = button.innerHTML;
+      
+      // Show loading state
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Downloading...';
+      button.disabled = true;
+      
+      // Fetch the image and create blob for download (works on GitHub Pages)
+      fetch('./images/Gregoire_Winance.png')
+        .then(response => {
+          if (!response.ok) {
+            throw new Error('Network response was not ok');
+          }
+          return response.blob();
+        })
+        .then(blob => {
+          // Create download link with blob
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'Grégoire Winance Amadeus Business Card.png';
+          link.style.display = 'none';
+          
+          // Trigger download
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          // Clean up the blob URL
+          URL.revokeObjectURL(link.href);
+          
+          // Reset button
+          button.innerHTML = originalText;
+          button.disabled = false;
+        })
+        .catch(error => {
+          console.error('Error downloading image:', error);
+          // Fallback: try direct download link
+          const link = document.createElement('a');
+          link.href = './images/Gregoire_Winance.png';
+          link.download = 'Grégoire Winance Amadeus Business Card.png';
+          link.style.display = 'none';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          // Reset button
+          button.innerHTML = originalText;
+          button.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>

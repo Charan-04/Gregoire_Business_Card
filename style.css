@@ -1,0 +1,381 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.background {
+  background: url('images/bg_image.png') no-repeat center center/cover;
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px; /* Space between cards */
+}
+
+/* Cards container for flexibility */
+.card {
+  position: relative;
+  width: 95%;
+  max-width: 600px;
+  aspect-ratio: 2 / 1.1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+/* Common style for card background images */
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: 10px;
+}
+
+/* Top card text centered */
+.top-card .text-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 0 20px;
+}
+
+.top-card .text-content h1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.top-card .text-content p {
+  font-size: 1.1rem;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* Bottom card content */
+.bottom-card .bottom-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px 20px 20px;
+  color: white;
+  gap: 15px;
+}
+
+/* Heading now inside bottom-content */
+.bottom-card .heading {
+  width: 90%;
+  margin: 0;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #fff;
+  order: -1;
+}
+
+/* Container for logo and contact info */
+.bottom-card .content-row {
+  display: flex;
+  width: 100%;
+  gap: 20px;
+  align-items: center;
+  padding: 3% 0;
+}
+
+/* Left side: Amadeus Recover logo container */
+.bottom-card .logo-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Right side: Contact info container */
+.bottom-card .contact-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+/* Contact info styled as a vertical list */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-item {
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.0);
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+.contact-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.contact-item i {
+  font-size: 1.1rem;
+}
+
+/* Save Card Button */
+.save-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin-top: 20px;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.save-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive design for smaller screens */
+@media screen and (max-width: 768px) {
+  .top-card .text-content h1 {
+    font-size: 1.4rem;
+  }
+
+  .top-card .text-content p {
+    font-size: 0.9rem;
+  }
+
+  .bottom-card .heading {
+    font-size: 1rem;
+    top: 20px;
+  }
+
+  .bottom-card .bottom-content {
+    padding: 50px 20px 20px 20px;
+  }
+
+  .contact-info {
+    gap: 8px;
+  }
+
+  .contact-item {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+
+  .contact-item i {
+    font-size: 0.9rem;
+  }
+
+  .save-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    margin-top: 15px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .background {
+    padding: 0;
+  }
+  
+  .card {
+    width: 100%;
+    border-radius: 0;
+  }
+  
+  .card img {
+    border-radius: 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .top-card .text-content h1 {
+    font-size: 1.2rem;
+  }
+
+  .top-card .text-content p {
+    font-size: 0.8rem;
+  }
+
+  .bottom-card .heading {
+    font-size: 0.9rem;
+    top: 15px;
+  }
+
+  .bottom-card .bottom-content {
+    padding: 45px 20px 15px 20px;
+  }
+
+  .contact-info {
+    gap: 6px;
+  }
+
+  .contact-item {
+    font-size: 0.75rem;
+    padding: 5px 8px;
+  }
+
+  .contact-item i {
+    font-size: 0.8rem;
+  }
+
+  .save-btn {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    margin-top: 12px;
+  }
+}
+
+@media screen and (max-width: 400px) {
+  .top-card .text-content h1 {
+    font-size: 1rem;
+  }
+
+  .top-card .text-content p {
+    font-size: 0.7rem;
+  }
+
+  .bottom-card .heading {
+    font-size: 0.8rem;
+    top: 12px;
+  }
+
+  .bottom-card .bottom-content {
+    padding: 40px 15px 10px 15px;
+  }
+
+  .contact-info {
+    gap: 5px;
+  }
+
+  .contact-item {
+    font-size: 0.6rem;
+    padding: 3px 5px;
+    gap: 6px;
+  }
+
+  .contact-item i {
+    font-size: 0.6rem;
+  }
+
+  .save-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    margin-top: 10px;
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .top-card .text-content p {
+    white-space: normal;
+    line-height: 1.3;
+    word-wrap: break-word;
+    max-width: 60%;
+    margin: 4px auto 0 auto;
+  }
+}
+
+@media screen and (max-width: 270px) {
+  .background {
+    gap: 15px;
+    padding: 0;
+  }
+  
+  .card {
+    width: 100%;
+    border-radius: 0;
+    aspect-ratio: 2 / 1.2;
+  }
+  
+  .card img {
+    border-radius: 0;
+  }
+  
+  .top-card .text-content {
+    padding: 0 10px;
+  }
+  
+  .top-card .text-content h1 {
+    font-size: 0.9rem;
+  }
+
+  .top-card .text-content p {
+    font-size: 0.65rem;
+  }
+
+  .bottom-card .heading {
+    font-size: 0.7rem;
+    top: 8px;
+    width: 95%;
+  }
+
+  .bottom-card .bottom-content {
+    padding: 35px 10px 8px 10px;
+  }
+
+  .contact-info {
+    gap: 4px;
+  }
+
+  .contact-item {
+    font-size: 0.55rem;
+    padding: 2px 4px;
+    gap: 5px;
+  }
+
+  .contact-item i {
+    font-size: 0.55rem;
+  }
+
+  .save-btn {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    margin-top: 8px;
+    gap: 6px;
+  }
+}
+
